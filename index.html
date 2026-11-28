@@ -94,6 +94,13 @@ nav{position:sticky;top:0;z-index:20;background:rgba(7,7,7,.92);backdrop-filter:
 .facts b{display:block;font-family:Anton,Impact,sans-serif;font-weight:400;font-size:22px;letter-spacing:.02em}
 .facts span{color:var(--muted);font-size:14px}
 footer{border-top:1px solid var(--line);padding:28px max(5vw,16px);color:var(--muted);font-size:14px}
+.creators{border-top:1px solid var(--line);padding:clamp(44px,7vw,90px) max(5vw,16px);text-align:center;background:radial-gradient(ellipse at 50% 0%,#1d1d1d 0%,var(--bg) 70%)}
+.creators .eyebrow{margin:0 0 6px}
+.creators h2{margin:0;font-family:Anton,Impact,sans-serif;font-weight:400;font-size:clamp(22px,3vw,30px);letter-spacing:.06em;color:var(--muted)}
+.names{list-style:none;margin:18px auto 0;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:6px clamp(18px,3vw,40px);max-width:1100px}
+.names li{font-family:Anton,Impact,sans-serif;font-size:clamp(44px,8vw,104px);line-height:1.05;letter-spacing:.03em;text-transform:uppercase}
+.names li:nth-child(odd){color:#fff}.names li:nth-child(even){color:var(--red)}
+footer a{white-space:nowrap}
 footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center}
 footer a{text-decoration:none;margin-right:16px}
 .veil{position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:40;display:none}
@@ -566,10 +573,15 @@ Bag <b id="bagCount">0</b>
 </div>
 </div>
 </section>
+<section class="creators" aria-labelledby="creatorsTitle">
+<p class="eyebrow">KING Clothing</p>
+<h2 id="creatorsTitle">The creators</h2>
+<ul class="names"><li>Joel</li><li>Matthew</li><li>Isaac</li><li>Fraser</li><li>Willow</li></ul>
+</section>
 <footer>
 <div class="wrap">
 <div><a href="#shop">Shop</a><a href="#trio">TRIØ</a><a href="#crowned">CROWNED</a><a href="#kaivo">KAIVO</a><a href="#king-1">KING 1</a><a href="#help">Delivery &amp; returns</a><span class="contact-foot"></span></div>
-<div>© 2026 KING Clothing · Leeds · Home of TRIØ and KAIVO</div>
+<div>© 2026 KING Clothing · Leeds · Home of TRIØ, CROWNED and KAIVO</div>
 </div>
 </footer>
 <div class="veil" id="veil"></div>
