@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>GOING UP · a KING Clothing game</title>
+<meta name="description" content="Tap to go up, dodge the interest and grab the crowns. A mini-game from KING Clothing, inspired by the Going Up tee.">
+<link rel="icon" type="image/png" href="img/crown.png">
+<meta name="theme-color" content="#070707">
+<meta property="og:title" content="GOING UP · a KING Clothing game">
+<meta property="og:description" content="I'm going up while the interest is going down. How high can you go?">
+<meta property="og:image" content="https://sans-ctrl.github.io/trio.com/img/share.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@500;700;800&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#070707;--card:#161616;--line:#2a2a2a;--ink:#f2f2f2;--muted:#a8a8a8;--red:#e0262f;--green:#22d660}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+html,body{height:100%}
+body{background:var(--bg);color:var(--ink);font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;display:flex;flex-direction:column;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px max(4vw,12px);border-bottom:1px solid var(--line);flex:none}
+.bar a,.bar button{min-height:44px;display:inline-flex;align-items:center;gap:6px;font-weight:600;text-decoration:none;background:none;border:0;color:var(--ink);cursor:pointer;font-size:15px}
+.bar .t{font-family:Anton,Impact,sans-serif;font-size:20px;letter-spacing:.04em}.bar .t b{color:var(--green);font-weight:400}
+.stage{flex:1;display:grid;place-items:center;padding:10px;min-height:0}
+.box{position:relative;touch-action:manipulation;user-select:none;-webkit-user-select:none;border-radius:22px;overflow:hidden;border:1px solid var(--line);box-shadow:0 24px 80px rgba(34,214,96,.12)}
+canvas{display:block}
+.ov{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:12px;padding:28px;background:rgba(7,7,7,.72);backdrop-filter:blur(3px)}
+.ov[hidden]{display:none}
+.ov h1,.ov h2{font-family:Anton,Impact,sans-serif;font-weight:400;line-height:.95}
+.ov h1{font-size:clamp(54px,14vw,76px)}.ov h1 b{color:var(--green);font-weight:400}
+.ov h2{font-size:clamp(44px,12vw,62px);color:var(--red)}
+.ov p{color:var(--muted);font-size:15px;max-width:30ch;line-height:1.45}
+.ov .big{font-family:Anton,Impact,sans-serif;font-size:42px;color:var(--green);line-height:1}
+.ov .best{font-size:14px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.ov .nb{background:var(--green);color:#04150a;font-weight:800;font-size:13px;letter-spacing:.14em;padding:6px 12px;border-radius:999px}
+.btns{display:flex;flex-direction:column;gap:10px;width:min(260px,100%);margin-top:6px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 22px;border-radius:999px;font-weight:800;font-size:16px;text-decoration:none;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.btn.go{background:var(--green);border-color:var(--green);color:#04150a}
+.btn.red{background:var(--red);border-color:var(--red);color:#fff}
+.how{flex:none;text-align:center;color:var(--muted);font-size:13px;padding:4px 16px 14px}
+.how a{color:var(--ink);font-weight:700}
+.toast{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);background:#fff;color:#000;font-weight:700;font-size:14px;padding:8px 14px;border-radius:999px;pointer-events:none;opacity:0;transition:opacity .2s}
+.toast.on{opacity:1}
+</style>
+</head>
+<body>
+<nav class="bar" aria-label="Game"><a href="index.html">← Shop</a><span class="t">GOING <b>UP</b></span><button type="button" id="snd" aria-pressed="true">Sound on</button></nav>
+<main class="stage" id="stage">
+<div class="box" id="box">
+<canvas id="cv" aria-label="GOING UP game. Tap or press space to go up."></canvas>
+<div class="ov" id="ready">
+<p class="best">● Live market update</p>
+<h1>I'M GOING <b>UP</b></h1>
+<p>Tap, click or press space to go up. Dodge the red interest candles and grab crowns for +25%.</p>
+<div class="btns"><button class="btn go" type="button" id="play">Play</button></div>
+<p class="best" id="bestReady"></p>
+</div>
+<div class="ov" id="dead" hidden>
+<h2>MARKET CRASH</h2>
+<p>You went up</p>
+<p class="big" id="final">+0%</p>
+<p class="nb" id="newBest" hidden>NEW BEST</p>
+<p class="best" id="bestDead"></p>
+<div class="btns"><button class="btn go" type="button" id="again">Play again</button><button class="btn" type="button" id="share">Share my score</button><a class="btn red" href="index.html#p=tee">Shop the Going Up tee</a></div>
+</div>
+<div class="ov" id="paused" hidden><h2 style="color:#fff">PAUSED</h2><p>Tap to carry on.</p></div>
+<div class="toast" id="toast" role="status"></div>
+</div>
+</main>
+<p class="how">Inspired by the <a href="index.html#p=tee">Going Up tee</a>. Official release 27 December · <a href="index.html">KING Clothing</a></p>
+<script>
+(() => {
+const LW = 420, LH = 740, PX = 120, R = 9;
+const cv = document.getElementById('cv'), ctx = cv.getContext('2d'), box = document.getElementById('box');
+const $ = (id) => document.getElementById(id);
+const store = { get(k, d) { try { const v = localStorage.getItem(k); return v === null ? d : v; } catch (e) { return d; } }, set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} } };
+let best = parseInt(store.get('goingup-best', '0'), 10) || 0;
+let soundOn = store.get('goingup-sound', '1') === '1';
+let scale = 1, dpr = 1;
+function fit() {
+  const st = $('stage').getBoundingClientRect();
+  scale = Math.max(0.4, Math.min((st.width - 20) / LW, (st.height - 20) / LH, 1.25));
+  dpr = Math.min(window.devicePixelRatio || 1, 2.5);
+  cv.style.width = LW * scale + 'px'; cv.style.height = LH * scale + 'px';
+  cv.width = Math.round(LW * scale * dpr); cv.height = Math.round(LH * scale * dpr);
+  ctx.setTransform(scale * dpr, 0, 0, scale * dpr, 0, 0);
+}
+window.addEventListener('resize', fit);
+
+// ---- sound ----
+let ac = null;
+function audio() { if (!soundOn) return null; if (!ac) { try { ac = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) { return null; } } if (ac.state === 'suspended') ac.resume(); return ac; }
+function tone(f0, f1, dur, type, vol) {
+  const a = audio(); if (!a) return; const o = a.createOscillator(), g = a.createGain(), t = a.currentTime;
+  o.type = type; o.frequency.setValueAtTime(f0, t); o.frequency.exponentialRampToValueAtTime(f1, t + dur);
+  g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(0.0001, t + dur); o.connect(g).connect(a.destination); o.start(t); o.stop(t + dur + 0.02);
+}
+function crashSound() {
+  const a = audio(); if (!a) return; const n = a.sampleRate * 0.5, buf = a.createBuffer(1, n, a.sampleRate), d = buf.getChannelData(0);
+  for (let i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / n, 3);
+  const s = a.createBufferSource(), g = a.createGain(); s.buffer = buf; g.gain.value = 0.35; s.connect(g).connect(a.destination); s.start();
+  tone(160, 40, 0.5, 'sine', 0.5);
+}
+const sfx = { flap: () => tone(420, 760, 0.07, 'triangle', 0.12), crown: () => { tone(1046, 1050, 0.18, 'sine', 0.18); setTimeout(() => tone(1568, 1570, 0.25, 'sine', 0.16), 70); }, milestone: () => { tone(784, 790, 0.12, 'square', 0.06); setTimeout(() => tone(1175, 1180, 0.2, 'square', 0.06), 90); } };
+function setSound(on) { soundOn = on; store.set('goingup-sound', on ? '1' : '0'); $('snd').textContent = on ? 'Sound on' : 'Sound off'; $('snd').setAttribute('aria-pressed', String(on)); }
+$('snd').addEventListener('click', () => setSound(!soundOn));
+
+// ---- game state ----
+let state = 'ready', y, vy, wx, speed, elapsed, obs, crowns, trail, parts, bonus, nextObs, lastGap, shake, flash, deadT, milestone, passedBest, floaters;
+function reset() {
+  y = LH * 0.55; vy = 0; wx = 0; speed = 175; elapsed = 0; obs = []; crowns = []; trail = []; parts = []; floaters = [];
+  bonus = 0; nextObs = 420; lastGap = LH * 0.5; shake = 0; flash = 0; deadT = 0; milestone = 100; passedBest = best === 0;
+}
+const score = () => Math.floor(wx / 8) + bonus;
+function flap() { vy = -440; sfx.flap(); }
+function start() { reset(); state = 'play'; $('ready').hidden = true; $('dead').hidden = true; $('paused').hidden = true; flap(); }
+function die() {
+  state = 'dead'; deadT = 0; shake = 14; flash = 0.6; crashSound();
+  for (let i = 0; i < 26; i++) parts.push({ x: PX, y, vx: (Math.random() - 0.5) * 380, vy: (Math.random() - 0.8) * 380, life: 0.8, c: '#e0262f' });
+  const s = score(), nb = s > best; if (nb) { best = s; store.set('goingup-best', String(best)); }
+  setTimeout(() => { $('final').textContent = '+' + s + '%'; $('newBest').hidden = !nb; $('bestDead').textContent = 'Best +' + best + '%'; $('dead').hidden = false; $('again').focus({ preventScroll: true }); }, 750);
+}
+function input(e) {
+  if (e) e.preventDefault();
+  audio();
+  if (state === 'ready') start();
+  else if (state === 'play') flap();
+  else if (state === 'paused') { state = 'play'; $('paused').hidden = true; last = performance.now(); }
+}
+box.addEventListener('pointerdown', (e) => { if (e.target.closest('button, a')) return; input(e); });
+window.addEventListener('keydown', (e) => {
+  if (e.repeat) return;
+  if (e.target.closest && e.target.closest('button, a')) return;
+  if (e.code === 'Space' || e.code === 'ArrowUp' || e.code === 'KeyW') {
+    if (state === 'dead') { if (deadT > 0.75) { e.preventDefault(); start(); } return; }
+    input(e);
+  }
+});
+$('play').addEventListener('click', (e) => { e.stopPropagation(); audio(); start(); });
+$('again').addEventListener('click', () => start());
+$('share').addEventListener('click', async () => {
+  const txt = 'I went up +' + score() + '% on GOING UP by KING Clothing. Beat that 👑', url = 'https://sans-ctrl.github.io/trio.com/game.html';
+  try { if (navigator.share) { await navigator.share({ title: 'GOING UP', text: txt, url }); return; } } catch (e) { return; }
+  try { await navigator.clipboard.writeText(txt + ' ' + url); toast('Copied. Paste it anywhere'); } catch (e) { toast(txt); }
+});
+function toast(t) { const el = $('toast'); el.textContent = t; el.classList.add('on'); clearTimeout(toast.h); toast.h = setTimeout(() => el.classList.remove('on'), 2200); }
+document.addEventListener('visibilitychange', () => { if (document.hidden && state === 'play') { state = 'paused'; $('paused').hidden = false; } });
+
+// ---- update ----
+function spawn() {
+  const gap = Math.max(160, 236 - elapsed * 2.2);
+  const lo = 110 + gap / 2, hi = LH - 70 - gap / 2;
+  let c = lo + Math.random() * (hi - lo); c = Math.max(lastGap - 230, Math.min(lastGap + 230, c)); lastGap = c;
+  const x = wx + LW + 40; obs.push({ x, w: 56, top: c - gap / 2, bot: c + gap / 2 });
+  if (Math.random() < 0.65) crowns.push({ x: x + 28, y: c + (Math.random() - 0.5) * 50, got: false, t: Math.random() * 6 });
+}
+function update(dt) {
+  if (state === 'play') {
+    elapsed += dt; speed = 175 + Math.min(150, elapsed * 5); wx += speed * dt;
+    vy = Math.min(720, vy + 1500 * dt); y += vy * dt;
+    if (wx + LW > nextObs) { spawn(); nextObs += 250 + Math.random() * 40; }
+    trail.push({ x: wx + PX, y }); while (trail.length && trail[0].x < wx - 20) trail.shift();
+    obs = obs.filter((o) => o.x + o.w > wx - 40); crowns = crowns.filter((c) => c.x > wx - 40 && !c.gone);
+    const px = wx + PX;
+    if (y < 46 + R || y > LH - R) return die();
+    for (const o of obs) {
+      if (px + R > o.x + 3 && px - R < o.x + o.w - 3 && (y - R < o.top || y + R > o.bot)) return die();
+    }
+    for (const c of crowns) {
+      if (!c.got && Math.hypot(c.x - px, c.y - y) < 30) {
+        c.got = true; c.gone = true; bonus += 25; sfx.crown(); floaters.push({ x: PX + 10, y: y - 20, t: 0, s: '+25%' });
+        for (let i = 0; i < 14; i++) parts.push({ x: PX, y, vx: (Math.random() - 0.5) * 300, vy: (Math.random() - 0.7) * 300, life: 0.6, c: '#ffffff' });
+      }
+    }
+    const s = score();
+    if (s >= milestone) { floaters.push({ x: LW / 2, y: LH * 0.3, t: 0, s: '+' + milestone + '%', big: true }); milestone += 100; sfx.milestone(); }
+    if (!passedBest && s > best) { passedBest = true; floaters.push({ x: LW / 2, y: LH * 0.38, t: 0, s: 'NEW HIGH', big: true }); }
+  } else if (state === 'dead') {
+    deadT += dt; vy = Math.min(900, vy + 1800 * dt); y = Math.min(LH + 40, y + vy * dt);
+  } else if (state === 'ready') {
+    wx += 60 * dt; y = LH * 0.55 + Math.sin(performance.now() / 500) * 24; trail.push({ x: wx + PX, y }); while (trail.length && trail[0].x < wx - 20) trail.shift();
+  }
+  for (const p of parts) { p.x += p.vx * dt; p.y += p.vy * dt; p.vy += 900 * dt; p.life -= dt; }
+  parts = parts.filter((p) => p.life > 0);
+  for (const f of floaters) f.t += dt; floaters = floaters.filter((f) => f.t < 1.1);
+  shake = Math.max(0, shake - 40 * dt); flash = Math.max(0, flash - 2 * dt);
+}
+
+// ---- draw ----
+function crownPath(x, y, s) {
+  ctx.beginPath(); ctx.moveTo(x - s, y + s * 0.55); ctx.lineTo(x - s * 1.05, y - s * 0.45); ctx.lineTo(x - s * 0.5, y + s * 0.05); ctx.lineTo(x, y - s * 0.75);
+  ctx.lineTo(x + s * 0.5, y + s * 0.05); ctx.lineTo(x + s * 1.05, y - s * 0.45); ctx.lineTo(x + s, y + s * 0.55); ctx.closePath();
+}
+function draw() {
+  ctx.save();
+  if (shake > 0) ctx.translate((Math.random() - 0.5) * shake, (Math.random() - 0.5) * shake);
+  ctx.fillStyle = '#0b0b0e'; ctx.fillRect(-20, -20, LW + 40, LH + 40);
+  // grid
+  ctx.strokeStyle = '#1c1c22'; ctx.lineWidth = 1; const gs = 46, off = (wx * 0.5) % gs;
+  ctx.beginPath(); for (let x = -off; x < LW; x += gs) { ctx.moveTo(x, 46); ctx.lineTo(x, LH); } for (let yy = 46; yy < LH; yy += gs) { ctx.moveTo(0, yy); ctx.lineTo(LW, yy); } ctx.stroke();
+  // candles
+  for (const o of obs) {
+    const x = o.x - wx;
+    ctx.fillStyle = '#e0262f'; ctx.strokeStyle = '#e0262f'; ctx.lineWidth = 3;
+    ctx.beginPath(); ctx.moveTo(x + o.w / 2, o.top); ctx.lineTo(x + o.w / 2, o.top + 16); ctx.moveTo(x + o.w / 2, o.bot); ctx.lineTo(x + o.w / 2, o.bot - 16); ctx.stroke();
+    roundRect(x, 46, o.w, o.top - 46, 6); roundRect(x, o.bot, o.w, LH - o.bot + 8, 6);
+    ctx.fillStyle = 'rgba(255,255,255,.08)'; ctx.fillRect(x + 6, 46, 6, Math.max(0, o.top - 52)); ctx.fillRect(x + 6, o.bot + 6, 6, LH - o.bot);
+    ctx.save(); ctx.translate(x + o.w / 2, o.bot + 70); ctx.rotate(-Math.PI / 2); ctx.fillStyle = 'rgba(0,0,0,.45)'; ctx.font = '800 12px Inter, sans-serif'; ctx.textAlign = 'center'; ctx.fillText('INTEREST ▼', -10, 4); ctx.restore();
+  }
+  // crowns
+  for (const c of crowns) {
+    if (c.got) continue; const x = c.x - wx, yy = c.y + Math.sin(performance.now() / 300 + c.t) * 4;
+    ctx.save(); ctx.shadowColor = 'rgba(255,255,255,.7)'; ctx.shadowBlur = 14; ctx.fillStyle = '#fff'; crownPath(x, yy, 13); ctx.fill(); ctx.restore();
+  }
+  // trail (the chart line)
+  const col = state === 'dead' ? '#e0262f' : '#22d660';
+  if (trail.length > 1) {
+    ctx.save(); ctx.lineJoin = 'round'; ctx.lineCap = 'round'; ctx.strokeStyle = col; ctx.lineWidth = 6; ctx.shadowColor = col; ctx.shadowBlur = 16;
+    ctx.beginPath(); ctx.moveTo(trail[0].x - wx, trail[0].y); for (const p of trail) ctx.lineTo(p.x - wx, p.y); ctx.lineTo(PX, y); ctx.stroke(); ctx.restore();
+  }
+  // head arrow
+  if (state !== 'dead' || deadT < 0.75) {
+    const ang = Math.atan2(vy, state === 'ready' ? 140 : speed);
+    ctx.save(); ctx.translate(PX, y); ctx.rotate(ang); ctx.fillStyle = col; ctx.shadowColor = col; ctx.shadowBlur = 14;
+    ctx.beginPath(); ctx.moveTo(18, 0); ctx.lineTo(-6, -12); ctx.lineTo(-6, 12); ctx.closePath(); ctx.fill(); ctx.restore();
+  }
+  for (const p of parts) { ctx.globalAlpha = Math.max(0, p.life / 0.8); ctx.fillStyle = p.c; ctx.fillRect(p.x - 3, p.y - 3, 6, 6); }
+  ctx.globalAlpha = 1;
+  for (const f of floaters) {
+    ctx.globalAlpha = Math.max(0, 1 - f.t / 1.1); ctx.fillStyle = f.big ? '#22d660' : '#fff'; ctx.textAlign = 'center';
+    ctx.font = (f.big ? '44px' : '22px') + ' Anton, Impact, sans-serif'; ctx.fillText(f.s, f.x, f.y - f.t * 40);
+  }
+  ctx.globalAlpha = 1;
+  // HUD
+  ctx.fillStyle = 'rgba(7,7,7,.92)'; ctx.fillRect(0, 0, LW, 46); ctx.fillStyle = '#2a2a2a'; ctx.fillRect(0, 46, LW, 1);
+  if (Math.floor(performance.now() / 600) % 2 === 0) { ctx.fillStyle = '#e0262f'; ctx.beginPath(); ctx.arc(18, 23, 5, 0, 7); ctx.fill(); }
+  ctx.textAlign = 'left'; ctx.fillStyle = '#fff'; ctx.font = '800 12px Inter, sans-serif'; ctx.fillText('LIVE', 30, 27);
+  ctx.fillStyle = '#22d660'; ctx.font = '26px Anton, Impact, sans-serif'; ctx.fillText('ME ▲ +' + (state === 'ready' ? 0 : score()) + '%', 74, 33);
+  ctx.textAlign = 'right'; ctx.fillStyle = '#a8a8a8'; ctx.font = '800 12px Inter, sans-serif'; ctx.fillText('BEST +' + best + '%', LW - 14, 27);
+  ctx.restore();
+  if (flash > 0) { ctx.fillStyle = 'rgba(224,38,47,' + flash * 0.6 + ')'; ctx.fillRect(0, 0, LW, LH); }
+}
+function roundRect(x, y, w, h, r) { if (h <= 0) return; ctx.beginPath(); ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r); ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath(); ctx.fill(); }
+
+let last = performance.now();
+function loop(now) {
+  const dt = Math.min(1 / 30, (now - last) / 1000); last = now;
+  if (state !== 'paused') update(dt);
+  draw(); requestAnimationFrame(loop);
+}
+reset(); setSound(soundOn); fit();
+$('bestReady').textContent = best ? 'Your best: +' + best + '%' : '';
+window.__goingUp = { get state() { return state; }, get score() { return score(); }, get y() { return y; }, get vy() { return vy; }, get wx() { return wx; }, get obs() { return obs; }, flap: () => input(), step: (n, dt) => { for (let i = 0; i < n; i++) update(dt || 1 / 60); draw(); } };
+(document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(() => requestAnimationFrame(loop));
+})();
+</script>
+</body>
+</html>

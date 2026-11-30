@@ -268,6 +268,14 @@ footer a{text-decoration:none;margin-right:16px}
 .dropcopy .btns{justify-content:flex-start}
 .vidbox{justify-self:center;width:min(100%,380px);aspect-ratio:9/16;border-radius:28px;overflow:hidden;border:1px solid var(--line);background:#000;box-shadow:0 30px 90px rgba(224,38,47,.28)}
 .vidbox video{width:100%;height:100%;display:block;object-fit:cover}
+.card{position:relative}
+.fav{position:absolute;top:10px;right:10px;z-index:2;width:44px;height:44px;border-radius:999px;border:1px solid rgba(0,0,0,.08);background:rgba(255,255,255,.94);color:#111;display:grid;place-items:center;cursor:pointer;padding:0;box-shadow:0 2px 10px rgba(0,0,0,.12)}
+.fav svg{width:22px;height:22px;display:block}
+.fav[aria-pressed=true]{color:var(--red)}.fav[aria-pressed=true] svg path{fill:currentColor}
+.fav:hover{transform:scale(1.06)}
+.grid .empty{grid-column:1/-1}
+.mfav[aria-pressed=true]{border-color:var(--red);color:#fff}
+@media(max-width:600px){.fav{top:6px;right:6px;width:38px;height:38px}.fav svg{width:19px;height:19px}}
 @media(max-width:760px){.dropin{grid-template-columns:minmax(0,1fr)}.vidbox{width:min(100%,330px)}.cd{gap:8px}.cd div{border-radius:12px;padding:12px 4px 10px}.cd span{font-size:11px;letter-spacing:.08em}}
 </style>
 </head>
@@ -275,7 +283,7 @@ footer a{text-decoration:none;margin-right:16px}
 <nav aria-label="Main">
 <div class="navin">
 <a class="brand" href="#top"><img src="img/crown-t.png" alt=""><span class="kv">KING</span></a>
-<div class="links"><a href="#shop" data-jump="Men">Men</a><a href="#shop" data-jump="Women">Women</a><a href="#shop" data-jump="Kids">Kids</a><a href="#crowned">CROWNED</a><a href="#kaivo">KAIVO</a><a href="#king-1">KING 1</a><a href="catalogue.html">Catalogue</a></div>
+<div class="links"><a href="#shop" data-jump="Men">Men</a><a href="#shop" data-jump="Women">Women</a><a href="#shop" data-jump="Kids">Kids</a><a href="#crowned">CROWNED</a><a href="#kaivo">KAIVO</a><a href="#king-1">KING 1</a><a href="catalogue.html">Catalogue</a><a href="game.html">Game</a></div>
 <button class="bagbtn" id="openBag" type="button" aria-label="Open bag">
 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 7h12l1 13H5L6 7z"></path><path d="M9 7a3 3 0 0 1 6 0"></path></svg>
 Bag <b id="bagCount">0</b>
@@ -303,10 +311,10 @@ Bag <b id="bagCount">0</b>
 <div class="dropcopy">
 <p class="eyebrow">Official release</p>
 <h2 class="disp" id="dropTitle">27 December</h2>
-<p>Samples are still being fixed, and everything officially drops on 27 December. Watch the edit, flick through the catalogue and get your picks ready.</p>
+<p>Samples are still being fixed, and everything officially drops on 27 December. Watch the edit, flick through the catalogue and tap ♥ to save your picks.</p>
 <div class="cd" id="cd" role="timer" aria-label="Time until the release on 27 December"><div><b id="cdD">--</b><span>Days</span></div><div><b id="cdH">--</b><span>Hours</span></div><div><b id="cdM">--</b><span>Mins</span></div><div><b id="cdS">--</b><span>Secs</span></div></div>
 <p class="cdout" id="cdOut" hidden>Out now</p>
-<div class="btns"><a class="btn red" href="#shop">Shop the drop</a><a class="btn" href="catalogue.html">Open the catalogue</a></div>
+<div class="btns"><a class="btn red" href="#shop">Shop the drop</a><a class="btn" href="catalogue.html">Open the catalogue</a><a class="btn" href="game.html">Play GOING UP</a></div>
 </div>
 <div class="vidbox"><video id="dropVid" src="media/king-edit.mp4" poster="media/king-edit.jpg" controls muted loop playsinline preload="metadata" aria-label="KING Clothing video: the new designs, the Going Up tee, CROWNED, KAIVO and the 27 December release"></video></div>
 </div>
@@ -607,7 +615,7 @@ Bag <b id="bagCount">0</b>
 </section>
 <footer>
 <div class="wrap">
-<div><a href="#shop">Shop</a><a href="#trio">TRIØ</a><a href="#crowned">CROWNED</a><a href="#kaivo">KAIVO</a><a href="#king-1">KING 1</a><a href="catalogue.html">Catalogue</a><a href="#help">Delivery &amp; returns</a><span class="contact-foot"></span></div>
+<div><a href="#shop">Shop</a><a href="#trio">TRIØ</a><a href="#crowned">CROWNED</a><a href="#kaivo">KAIVO</a><a href="#king-1">KING 1</a><a href="catalogue.html">Catalogue</a><a href="game.html">GOING UP game</a><a href="#help">Delivery &amp; returns</a><span class="contact-foot"></span></div>
 <div>© 2026 KING Clothing · Leeds · Home of TRIØ, CROWNED and KAIVO</div>
 </div>
 </footer>
@@ -634,6 +642,7 @@ Bag <b id="bagCount">0</b>
 <div class="pickwrap" id="mSizeWrap" hidden><p class="picklab" id="mSizeLab">Pick a size</p><div class="pick" id="mSize" role="group" aria-labelledby="mSizeLab"></div></div>
 <div class="qty" id="mQtyRow"><button type="button" id="mMinus" aria-label="Fewer">−</button><span id="mQty" style="min-width:24px;text-align:center;font-weight:700">1</span><button type="button" id="mPlus" aria-label="More">+</button></div>
 <button class="btn red" type="button" id="mAdd">Add to bag</button>
+<button class="btn mfav" type="button" id="mFav" aria-pressed="false">♡ Save for later</button>
 <p class="warn" id="mWarn" role="status"></p>
 <p class="note" id="mNote">Printed to order and posted to you. UK delivery £3.99.</p>
 </div>
@@ -755,17 +764,33 @@ let filter = 'All';
 let bag = [];
 try { bag = JSON.parse(localStorage.getItem('trio-bag') || '[]').filter(valid); } catch (e) { bag = []; }
 const save = () => { try { localStorage.setItem('trio-bag', JSON.stringify(bag)); } catch (e) {} };
+let saved = [];
+try { saved = JSON.parse(localStorage.getItem('king-saved') || '[]').filter((id, i, a) => typeof id === 'string' && find(id) && a.indexOf(id) === i); } catch (e) { saved = []; }
+const isSaved = (id) => saved.includes(id);
+const HEART = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.3-4.4-9.3-8.9C1.3 8.3 3.3 4.6 6.9 4.6c2 0 3.4 1.1 4.1 2.3.7-1.2 2.1-2.3 4.1-2.3 3.6 0 5.6 3.7 4.2 7C17.3 16.1 12 20.5 12 20.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"></path></svg>';
+const favBtn = (p) => '<button class="fav" type="button" data-fav="' + p.id + '" aria-pressed="' + isSaved(p.id) + '" aria-label="Save ' + p.name + '">' + HEART + '</button>';
+function renderMFav() { if (!cur) return; const on = isSaved(cur.id); $('mFav').setAttribute('aria-pressed', String(on)); $('mFav').textContent = on ? '♥ Saved' : '♡ Save for later'; }
+function toggleFav(id) {
+  if (!find(id)) return;
+  saved = isSaved(id) ? saved.filter((x) => x !== id) : saved.concat(id);
+  try { localStorage.setItem('king-saved', JSON.stringify(saved)); } catch (e) {}
+  document.querySelectorAll('.fav[data-fav="' + id + '"]').forEach((b) => b.setAttribute('aria-pressed', String(isSaved(id))));
+  renderMFav(); renderChips();
+  if (filter === 'Saved') renderGrid();
+}
 const photoFor = (p, opt) => (p.pick && p.pick.photos && p.imgs[p.pick.options.indexOf(styleOf(p, opt))]) || p.imgs[0];
 const subPence = () => bag.reduce((s, b) => s + Math.round(priceOf(find(b.id), b.opt) * 100) * b.qty, 0);
 function say(text, ok) { $('msg').textContent = text; $('msg').classList.toggle('ok', !!ok); }
 
 function renderChips() {
-  $('chips').innerHTML = CATS.map((c) => '<button class="chip" type="button" data-cat="' + c + '" aria-pressed="' + (c === filter) + '">' + c + '</button>').join('');
+  const cats = (saved.length || filter === 'Saved') ? CATS.concat('Saved') : CATS;
+  $('chips').innerHTML = cats.map((c) => '<button class="chip" type="button" data-cat="' + c + '" aria-pressed="' + (c === filter) + '">' + (c === 'Saved' ? '♥ Saved (' + saved.length + ')' : c) + '</button>').join('');
 }
 function renderGrid() {
-  const list = P.filter((p) => filter === 'All' || p.cat === filter || p.brand === filter || (p.for || []).includes(filter));
+  const list = filter === 'Saved' ? P.filter((p) => isSaved(p.id)) : P.filter((p) => filter === 'All' || p.cat === filter || p.brand === filter || (p.for || []).includes(filter));
   document.querySelectorAll('.whocard').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.cat === filter)));
-  $('grid').innerHTML = list.map((p) => '<article class="card">' +
+  if (!list.length && filter === 'Saved') { $('grid').innerHTML = '<p class="empty">Nothing saved yet. Tap the ♥ on anything to keep it here, ready for 27 December.</p>'; return; }
+  $('grid').innerHTML = list.map((p) => '<article class="card">' + favBtn(p) +
     '<button class="tile' + (p.dark ? ' dark' : '') + '" type="button" data-open="' + p.id + '" aria-label="View ' + p.name + '"><img src="' + p.imgs[0] + '" alt="' + p.name + '" loading="lazy"' + (p.imgs[1] ? ' class="has-alt"' : '') + '>' +
     (p.imgs[1] ? '<img class="alt" src="' + p.imgs[1] + '" alt="" loading="lazy">' : '') + (p.soon ? '<span class="tag soon">Coming soon</span>' : p.tag ? '<span class="tag">' + p.tag + '</span>' : '') +
     (p.imgs.length > 1 ? '<span class="photos">' + p.imgs.length + ' photos</span>' : '') + '</button>' +
@@ -860,6 +885,7 @@ function openModal(id) {
     $('mPick').innerHTML = '';
   }
   setImg(0);
+  renderMFav();
   $('drawer').classList.remove('on');
   $('modal').classList.add('on');
   $('veil').classList.add('on');
@@ -1027,6 +1053,7 @@ document.addEventListener('click', (e) => {
   const d = t.dataset;
   if (d.cat) { filter = d.cat; renderChips(); renderGrid(); }
   else if (d.jump) { filter = d.jump; renderChips(); renderGrid(); }
+  else if (d.fav) toggleFav(d.fav);
   else if (d.open) openModal(d.open);
   else if (d.add) { addToBag(d.add, 1, ''); t.textContent = 'Added ✓'; setTimeout(() => { t.textContent = 'Add to bag'; }, 1200); }
   else if (d.pick) {
@@ -1122,6 +1149,7 @@ renderBag();
 renderLook();
 renderRange();
 renderContact();
+$('mFav').addEventListener('click', () => { if (cur) toggleFav(cur.id); });
 const RELEASE = Date.UTC(2026, 11, 27, 0, 0, 0); // midnight on 27 December, UK time
 const pad = (n) => String(n).padStart(2, '0');
 function tick() {
