@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KING Clothing · Catalogue 01 · Winter 2026</title>
+<meta name="description" content="The KING Clothing catalogue: the new TRIØ drop, the Going Up tee, kids, shoes and accessories, plus CROWNED and KAIVO, coming soon. Official release 27 December.">
+<link rel="icon" type="image/png" href="img/crown.png">
+<meta name="theme-color" content="#070707">
+<meta property="og:title" content="KING Clothing · Catalogue 01">
+<meta property="og:description" content="Every TRIØ design, CROWNED and KAIVO in one place. Official release 27 December.">
+<meta property="og:image" content="https://sans-ctrl.github.io/trio.com/img/share.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Cinzel:wght@700&family=Inter:wght@500;600;800&display=swap">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+:root{--red:#e0262f;--green:#22d660;color-scheme:dark}
+html{-webkit-print-color-adjust:exact;print-color-adjust:exact;scroll-behavior:smooth}
+body{background:#161616;color:#f2f2f2;font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.bar{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px max(4vw,14px);background:rgba(7,7,7,.92);backdrop-filter:blur(10px);border-bottom:1px solid #2a2a2a}
+.bar a{text-decoration:none;font-weight:600;min-height:44px;display:inline-flex;align-items:center}
+.bar .bt{font-family:Anton,Impact,sans-serif;letter-spacing:.06em;font-size:18px}
+.bar .dl{background:var(--red);color:#fff;border-radius:999px;padding:0 18px}
+.book{display:grid;justify-items:center;gap:28px;padding:28px 12px 64px}
+.pg{width:min(860px,100%);aspect-ratio:210/297;container-type:inline-size;position:relative;overflow:hidden;border-radius:6px;box-shadow:0 24px 70px rgba(0,0,0,.55);scroll-margin-top:76px}
+.pi{position:absolute;inset:0;display:flex;flex-direction:column;padding:6.5cqw 6cqw 4cqw;gap:3cqw}
+.dark{background:#070707;color:#f2f2f2}.light{background:#fff;color:#0b0b0b}.paper{background:#f3f1ec;color:#0b0b0b}.red{background:var(--red);color:#fff}
+.eb{font-size:max(1.45cqw,9px);font-weight:800;letter-spacing:.22em;text-transform:uppercase;opacity:.7}
+.ph h2{font-family:Anton,Impact,sans-serif;font-weight:400;font-size:9.5cqw;line-height:.95;margin-top:1cqw;text-transform:uppercase}
+.lede{font-size:max(2.05cqw,11px);line-height:1.45;font-weight:500;max-width:64cqw;margin-top:1.6cqw;opacity:.85}
+.pstrip{display:flex;gap:1.2cqw;margin-top:2cqw;flex-wrap:wrap}
+.pstrip span{border:.25cqw solid currentColor;border-radius:99px;padding:.7cqw 2cqw;font-weight:800;font-size:max(1.7cqw,10px)}
+.body{flex:1;min-height:0;display:grid;gap:2cqw}
+.tile{display:flex;flex-direction:column;min-height:0;background:#fff;color:#0b0b0b;border-radius:1.6cqw;overflow:hidden;text-decoration:none;border:.15cqw solid rgba(0,0,0,.08)}
+.tile .im{flex:1;min-height:0;display:block;padding:1.5cqw}
+.tile img{width:100%;height:100%;object-fit:contain;display:block}
+.tile .tx{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:1.5cqw;padding:1.2cqw 1.8cqw 1.6cqw;align-items:end}
+.tile b{font-family:Anton,Impact,sans-serif;font-weight:400;font-size:max(2.6cqw,12px);line-height:1.05;text-transform:uppercase;grid-column:1}
+.tile .sub{grid-column:1;font-size:max(1.4cqw,9px);font-weight:600;color:#6b6b6b;margin-top:.4cqw}
+.tile .pr{grid-column:2;grid-row:1/3;align-self:center;font-weight:800;font-size:max(2cqw,11px);color:var(--red);white-space:nowrap}
+.tile.sm b{font-size:max(2.1cqw,11px)}.tile.sm .pr{font-size:max(1.6cqw,10px)}.tile.big b{font-size:max(3.4cqw,14px)}
+.tile:hover{border-color:var(--red)}
+.pf{display:flex;justify-content:space-between;font-size:max(1.2cqw,8px);font-weight:800;letter-spacing:.2em;opacity:.55}
+.g33{grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(3,minmax(0,1fr))}
+.g22{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr))}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:minmax(0,1fr)}
+.g3w{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);grid-template-rows:repeat(2,minmax(0,1fr));grid-template-areas:"a b" "a c"}
+.g3w .a{grid-area:a}.g3w .b{grid-area:b}.g3w .c{grid-area:c}
+.g5{grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));grid-template-areas:"a a b" "c d e"}
+.g5 .a{grid-area:a}.g5 .b{grid-area:b}.g5 .c{grid-area:c}.g5 .d{grid-area:d}.g5 .e{grid-area:e}
+.gcr{grid-template-columns:repeat(6,minmax(0,1fr));grid-template-rows:minmax(0,1.5fr) minmax(0,1fr) minmax(0,1fr);grid-template-areas:"a a a b b b" "c c c d d d" "e e f f g g"}
+.gcr .a{grid-area:a}.gcr .b{grid-area:b}.gcr .c{grid-area:c}.gcr .d{grid-area:d}.gcr .e{grid-area:e}.gcr .f{grid-area:f}.gcr .g{grid-area:g}
+.gkv{grid-template-columns:repeat(10,minmax(0,1fr));grid-template-rows:minmax(0,1.7fr) minmax(0,1fr)}
+.gkv .a{grid-column:1/6;grid-row:1}.gkv .b{grid-column:6/11;grid-row:1}.gkv .s{grid-column:span 2;grid-row:2}
+.chrome{background:linear-gradient(180deg,#fff 0%,#bdbdbd 48%,#7e7e7e 52%,#f2f2f2 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.soon{display:inline-block;margin-top:1.8cqw;background:var(--red);color:#fff;font-weight:800;font-size:max(1.5cqw,9px);letter-spacing:.2em;text-transform:uppercase;padding:.8cqw 2cqw;border-radius:99px}
+.crowned .pr,.kaivo .pr{display:none}
+.crowned .ph h2{line-height:0;margin-top:1.4cqw}.crimg{height:11cqw;width:auto;display:block}
+.crowned .pi{background:radial-gradient(70% 40% at 80% 10%,#3a0709 0%,transparent 70%)}
+.kaivo .ph h2{font-size:12cqw}.kv{font-family:Cinzel,Georgia,serif;font-weight:700;letter-spacing:.12em}
+.kaivo .tile{background:#0c0c0c;color:#eee;border-color:#262626}.kaivo .tile .im{padding:0}.kaivo .tile .sub{color:#9a9a9a}
+.cover .pi{justify-content:space-between;background:radial-gradient(75% 45% at 50% 44%,#3a0709 0%,#070707 72%)}
+.ctop{display:flex;justify-content:space-between;font-weight:800;letter-spacing:.3em;font-size:max(1.4cqw,9px);opacity:.75}
+.cmid{text-align:center}
+.ccrown{width:30cqw;display:block;margin:0 auto 2cqw}
+.king{line-height:0;margin:0 auto}.king img{width:68cqw;display:block;margin:0 auto}
+.clothing{font-weight:600;letter-spacing:.9em;padding-left:.9em;font-size:2.8cqw;margin-top:1.5cqw}
+.cbrands{margin-top:6cqw;font-family:Anton,Impact,sans-serif;font-size:4.2cqw;letter-spacing:.12em}.cbrands i{color:var(--red);font-style:normal;margin:0 1.2cqw}
+.cbot{text-align:center}
+.cdate{font-family:Anton,Impact,sans-serif;font-size:13cqw;color:var(--red);line-height:1;margin-top:1cqw}
+.cnote{font-size:max(1.5cqw,9px);letter-spacing:.3em;text-transform:uppercase;opacity:.6;margin-top:2cqw;font-weight:600}
+.brands3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2cqw}
+.bc{background:#0b0b0b;color:#fff;border-radius:1.6cqw;overflow:hidden;display:flex;flex-direction:column}
+.bc img{width:100%;aspect-ratio:3/2;object-fit:cover;display:block}
+.bc b{font-family:Anton,Impact,sans-serif;font-weight:400;font-size:3cqw;padding:1.4cqw 1.8cqw 0}
+.bc span{font-size:max(1.4cqw,9px);font-weight:600;opacity:.7;padding:.4cqw 1.8cqw 1.8cqw;line-height:1.35}
+.split{flex:1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4cqw;min-height:0;align-items:start}
+.toc{list-style:none;margin-top:1.2cqw}
+.toc a{display:flex;gap:2.4cqw;align-items:baseline;text-decoration:none;font-family:Anton,Impact,sans-serif;font-size:max(2.8cqw,13px);text-transform:uppercase;padding:.85cqw 0;border-bottom:.15cqw solid rgba(0,0,0,.15)}
+.toc a span{color:var(--red);font-size:max(1.8cqw,10px);font-family:Inter,sans-serif;font-weight:800;min-width:3.5cqw}
+.facts{display:grid;gap:1.6cqw}
+.facts div{background:#fff;border-radius:1.4cqw;padding:1.9cqw 2.2cqw}
+.facts b{font-family:Anton,Impact,sans-serif;font-weight:400;font-size:4.2cqw;display:block;line-height:1}
+.facts span{font-size:max(1.5cqw,9px);font-weight:600;color:#555;display:block;margin-top:.6cqw;line-height:1.35}
+.orig .pi{padding-top:0}
+.hero{margin:0 -6cqw;height:64cqw;display:block;overflow:hidden;flex:none}
+.hero img{width:100%;height:100%;object-fit:cover;object-position:50% 52%;display:block}
+.origtx h2{font-family:Anton,Impact,sans-serif;font-weight:400;font-size:10cqw;line-height:.95;margin-top:1cqw}
+.origtx em{font-style:normal;color:var(--green)}
+.quote{font-size:max(2.7cqw,13px);font-weight:800;margin-top:1.4cqw}
+.back .pi{justify-content:center}
+.bk{text-align:center;display:flex;flex-direction:column;align-items:center}
+.bcrown{width:16cqw;margin-bottom:2cqw}
+.bk h2{font-family:Anton,Impact,sans-serif;font-weight:400;font-size:9cqw}
+.qr{display:block;background:#fff;padding:2.2cqw;border-radius:2.4cqw;margin:3cqw 0 2cqw;width:44cqw}.qr img{width:100%;display:block}
+.url{font-weight:800;font-size:max(2.4cqw,12px)}
+.steps{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2cqw;margin:5cqw 0;text-align:left;width:100%}
+.steps li{background:#161616;border:.15cqw solid #2a2a2a;border-radius:1.6cqw;padding:2cqw}
+.steps b{display:block;font-family:Anton,Impact,sans-serif;font-weight:400;color:var(--red);font-size:5cqw;line-height:1}
+.steps span{display:block;font-size:max(1.6cqw,10px);font-weight:600;margin-top:.8cqw;opacity:.85;line-height:1.35}
+.crew{font-family:Anton,Impact,sans-serif;font-size:4.6cqw;letter-spacing:.04em;margin-top:1cqw}
+.fine{font-size:max(1.25cqw,8px);opacity:.5;margin-top:4cqw;max-width:70cqw;line-height:1.5}
+@page{size:A4;margin:0}
+@media print{body{background:#fff}.bar{display:none}.book{display:block;padding:0}.pg{width:210mm;height:297mm;aspect-ratio:auto;border-radius:0;box-shadow:none;break-after:page}.pg:last-child{break-after:auto}}
+@media screen and (max-width:600px){
+.pg{aspect-ratio:auto}
+.pi{position:relative;inset:auto;min-height:141.4cqw;gap:4cqw}
+.body{flex:none;grid-template-rows:none!important;grid-auto-rows:auto}
+.tile .im{flex:none;aspect-ratio:1}
+.kaivo .tile .im{aspect-ratio:4/5}
+.tile .tx{grid-template-columns:minmax(0,1fr);padding:2cqw 2.4cqw 2.6cqw}
+.tile .pr{grid-column:1;grid-row:auto;margin-top:3px}
+.tile.sm .sub{display:none}
+.split{grid-template-columns:minmax(0,1fr)}
+.gkv{grid-template-columns:repeat(6,minmax(0,1fr))}.gkv .a{grid-column:1/4}.gkv .b{grid-column:4/7}.gkv .s{grid-column:span 2;grid-row:auto}
+.cover .pi,.back .pi{min-height:141.4cqw}
+}
+
+</style>
+</head>
+<body>
+<nav class="bar" aria-label="Catalogue"><a class="back" href="index.html">← Shop</a><span class="bt">Catalogue 01</span><a class="dl" href="media/KING-Clothing-Catalogue.pdf" download>Download PDF</a></nav>
+<main class="book">
+<section class="pg dark cover" id="page-1" aria-label="Page 1"><div class="pi">
+<div class="ctop"><span>CATALOGUE 01</span><span>WINTER 2026</span></div>
+<div class="cmid"><img class="ccrown" src="img/crown-t.png" alt=""><h1 class="king"><img src="img/cat-king.png" alt="KING"></h1><p class="clothing">CLOTHING</p>
+<p class="cbrands">TRIØ <i>·</i> CROWNED <i>·</i> KAIVO</p></div>
+<div class="cbot"><p class="eb">Official release</p><p class="cdate">27.12.2026</p><p class="cnote">Printed by hand in Leeds</p></div></div></section><section class="pg paper" id="page-2" aria-label="Page 2"><div class="pi"><header class="ph"><p class="eb">Welcome</p><h2>Three brands.<br>One crown.</h2><p class="lede">KING Clothing started in Leeds with one tee and a stock chart on it. Now it is three brands, all with the crown on them, and everything is printed to order and posted to you.</p></header>
+<div class="brands3">
+<div class="bc"><img src="img/logo.jpg" alt="TRIØ Clothing"><b>TRIØ</b><span>Streetwear for men, women and kids</span></div>
+<div class="bc"><img src="img/crowned-mark.jpg" alt="CROWNED"><b>CROWNED</b><span>The Signature winter line · coming soon</span></div>
+<div class="bc"><img src="img/kaivo-mark.jpg" alt="KAIVO"><b>KAIVO</b><span>Perfume and body care · coming soon</span></div>
+</div>
+<div class="split"><div><p class="eb">Inside</p><ol class="toc"><li><a href="#page-3"><span>03</span>The new drop</a></li><li><a href="#page-4"><span>04</span>One design, three ways</a></li><li><a href="#page-5"><span>05</span>The original</a></li><li><a href="#page-6"><span>06</span>Everyday TRIØ</a></li><li><a href="#page-7"><span>07</span>TRIØ Kids</a></li><li><a href="#page-8"><span>08</span>Shoes and accessories</a></li><li><a href="#page-9"><span>09</span>CROWNED</a></li><li><a href="#page-10"><span>10</span>KAIVO</a></li><li><a href="#page-11"><span>11</span>How to order</a></li></ol></div>
+<div class="facts"><div><b>Leeds</b><span>Where it all started</span></div><div><b>Made to order</b><span>Printed when you buy, so nothing sits in a warehouse</span></div><div><b>£3.99</b><span>UK delivery on every order</span></div><div><b>27 Dec</b><span>Official release</span></div></div></div><footer class="pf"><span>KING CLOTHING · CATALOGUE 01</span><span>02</span></footer></div></section><section class="pg light" id="page-3" aria-label="Page 3"><div class="pi"><header class="ph"><p class="eb">TRIØ · The new drop</p><h2>The new drop</h2><p class="lede">Nine designs, each one heat-pressed by hand. Pick any of them on a T-shirt, joggers or a cap.</p><p class="pstrip"><span>T-shirt £15</span><span>Joggers £22</span><span>Cap £14</span></p></header><div class="body g33"><a class="tile sm" href="https://sans-ctrl.github.io/trio.com/#p=d-crest"><span class="im"><img src="img/d-crest-tee.jpg" alt="KING Crest" loading="lazy"></span><span class="tx"><b>KING Crest</b><span class="sub">New</span><span class="pr">From £14</span></span></a><a class="tile sm" href="https://sans-ctrl.github.io/trio.com/#p=d-core"><span class="im"><img src="img/d-core-tee.jpg" alt="TRIØ Core" loading="lazy"></span><span class="tx"><b>TRIØ Core</b><span class="sub">New</span><span class="pr">From £14</span></span></a><a class="tile sm" href="https://sans-ctrl.github.io/trio.com/#p=d-gothic"><span class="im"><img src="img/d-gothic-tee.jpg" alt="Gothic Crown" loading="lazy"></span><span class="tx"><b>Gothic Crown</b><span class="sub">New</span><span class="pr">From £14</span></span></a><a class="tile sm" href="https://sans-ctrl.github.io/trio.com/#p=d-crowned"><span class="im"><img src="img/d-crowned-tee.jpg" alt="No Crown Without The Grind" loading="lazy"></span><span class="tx"><b>No Crown Without The Grind</b><span class="sub">New</span><span class="pr">From £14</span></span></a><a class="tile sm" href="https://sans-ctrl.github.io/trio.com/#p=d-chrome"><span class="im"><img src="img/d-chrome-tee.jpg" alt="Chrome King" loading="lazy"></span><span class="tx"><b>Chrome King</b><span class="sub">New</span><span class="pr">From £14</span></span></a><a class="tile sm" href="https://sans-ctrl.github.io/trio.com/#p=d-drip"><span class="im"><img src="img/d-drip-tee.jpg" alt="Get The Drip" loading="lazy"></span><span class="tx"><b>Get The Drip</b><span class="sub">New</span><span class="pr">From £14</span></span></a><a class="tile sm" href="https://sans-ctrl.github.io/trio.com/#p=d-koi"><span class="im"><img src="img/d-koi-tee.jpg" alt="Koi" loading="lazy"></span><span class="tx"><b>Koi</b><span class="sub">New · inspired by Fraser</span><span class="pr">From £14</span></span></a><a class="tile sm" href="https://sans-ctrl.github.io/trio.com/#p=d-dragon"><span class="im"><img src="img/d-dragon-tee.jpg" alt="Dragon King" loading="lazy"></span><span class="tx"><b>Dragon King</b><span class="sub">New · inspired by Fraser</span><span class="pr">From £14</span></span></a><a class="tile sm" href="https://sans-ctrl.github.io/trio.com/#p=d-moneyup"><span class="im"><img src="img/d-moneyup-tee.jpg" alt="Money Up" loading="lazy"></span><span class="tx"><b>Money Up</b><span class="sub">Tee · joggers · cap</span><span class="pr">From £14</span></span></a></div><footer class="pf"><span>KING CLOTHING · CATALOGUE 01</span><span>03</span></footer></div></section><section class="pg paper" id="page-4" aria-label="Page 4"><div class="pi"><header class="ph"><p class="eb">TRIØ · Every design</p><h2>One design,<br>three ways</h2><p class="lede">Every design comes on a black T-shirt, on the leg of black joggers, or on the front of a red snapback cap. This is Chrome King.</p></header><div class="body g3w"><a class="tile big a" href="https://sans-ctrl.github.io/trio.com/#p=d-chrome"><span class="im"><img src="img/d-chrome-tee.jpg" alt="Chrome King" loading="lazy"></span><span class="tx"><b>Chrome King tee</b><span class="sub">T-shirt · sizes XS to 5XL</span><span class="pr">£15</span></span></a><a class="tile b" href="https://sans-ctrl.github.io/trio.com/#p=d-chrome"><span class="im"><img src="img/d-chrome-joggers.jpg" alt="Chrome King" loading="lazy"></span><span class="tx"><b>Chrome King joggers</b><span class="sub">Joggers · sizes XS to 2XL</span><span class="pr">£22</span></span></a><a class="tile c" href="https://sans-ctrl.github.io/trio.com/#p=d-chrome"><span class="im"><img src="img/d-chrome-cap.jpg" alt="Chrome King" loading="lazy"></span><span class="tx"><b>Chrome King cap</b><span class="sub">Snapback · one size</span><span class="pr">£14</span></span></a></div><footer class="pf"><span>KING CLOTHING · CATALOGUE 01</span><span>04</span></footer></div></section><section class="pg dark orig" id="page-5" aria-label="Page 5"><div class="pi">
+<a class="hero" href="https://sans-ctrl.github.io/trio.com/#p=tee"><img src="img/tee-model2.jpg" alt="The Going Up Tee being worn"></a>
+<div class="origtx"><p class="eb">TRIØ · The original</p><h2>GOING <em>UP</em> TEE</h2>
+<p class="quote">“I’m going up while the interest is going down.”</p>
+<p class="lede">The tee that started it all: a live stock chart with you heading up and the interest heading down. Printed on a black Softstyle tee.</p></div>
+<div class="body g2"><a class="tile sm" href="https://sans-ctrl.github.io/trio.com/#p=tee"><span class="im"><img src="img/tee.jpg" alt="Going Up Tee" loading="lazy"></span><span class="tx"><b>Going Up Tee</b><span class="sub">Black · sizes XS to 5XL</span><span class="pr">£15</span></span></a><a class="tile sm" href="https://sans-ctrl.github.io/trio.com/#p=k-going-up"><span class="im"><img src="img/kids-going-up-tee.jpg" alt="Kids Going Up Tee" loading="lazy"></span><span class="tx"><b>Kids Going Up Tee</b><span class="sub">Black · ages 3 to 13</span><span class="pr">£12</span></span></a></div><footer class="pf"><span>KING CLOTHING · CATALOGUE 01</span><span>05</span></footer></div></section><section class="pg light" id="page-6" aria-label="Page 6"><div class="pi"><header class="ph"><p class="eb">TRIØ · Men and women</p><h2>Everyday TRIØ</h2><p class="lede">The crown on the things you wear every day.</p></header><div class="body g22"><a class="tile " href="https://sans-ctrl.github.io/trio.com/#p=anorak"><span class="im"><img src="img/anorak.jpg" alt="Zipped Pocket Anorak" loading="lazy"></span><span class="tx"><b>Zipped Pocket Anorak</b><span class="sub">8 sizes · charcoal</span><span class="pr">£35</span></span></a><a class="tile " href="https://sans-ctrl.github.io/trio.com/#p=w-crop-hoodie"><span class="im"><img src="img/women-crop-hoodie.jpg" alt="Women&#x27;s Crop Hoodie" loading="lazy"></span><span class="tx"><b>Women&#x27;s Crop Hoodie</b><span class="sub">UK 6–18 · black</span><span class="pr">£24</span></span></a><a class="tile " href="https://sans-ctrl.github.io/trio.com/#p=w-crop-tee"><span class="im"><img src="img/women-crop-tee.jpg" alt="Women&#x27;s Crown Crop Tee" loading="lazy"></span><span class="tx"><b>Women&#x27;s Crown Crop Tee</b><span class="sub">UK 6–18 · black</span><span class="pr">£14</span></span></a><a class="tile " href="https://sans-ctrl.github.io/trio.com/#p=w-joggers"><span class="im"><img src="img/women-joggers.jpg" alt="Women&#x27;s Crown Joggers" loading="lazy"></span><span class="tx"><b>Women&#x27;s Crown Joggers</b><span class="sub">UK 6–18 · black</span><span class="pr">£22</span></span></a></div><footer class="pf"><span>KING CLOTHING · CATALOGUE 01</span><span>06</span></footer></div></section><section class="pg red" id="page-7" aria-label="Page 7"><div class="pi"><header class="ph"><p class="eb">TRIØ · Kids</p><h2>TRIØ Kids</h2><p class="lede">Same crown, smaller sizes.</p></header><div class="body g3w"><a class="tile big a" href="https://sans-ctrl.github.io/trio.com/#p=hoodie"><span class="im"><img src="img/hoodie.jpg" alt="Kids Crown Hoodie" loading="lazy"></span><span class="tx"><b>Kids Crown Hoodie</b><span class="sub">Youth S–XL · black</span><span class="pr">£22</span></span></a><a class="tile b" href="https://sans-ctrl.github.io/trio.com/#p=k-going-up"><span class="im"><img src="img/kids-going-up-tee.jpg" alt="Kids Going Up Tee" loading="lazy"></span><span class="tx"><b>Kids Going Up Tee</b><span class="sub">Ages 3–13 · black</span><span class="pr">£12</span></span></a><a class="tile c" href="https://sans-ctrl.github.io/trio.com/#p=k-crown-tee"><span class="im"><img src="img/kids-crown-tee.jpg" alt="Kids Crown Tee" loading="lazy"></span><span class="tx"><b>Kids Crown Tee</b><span class="sub">Ages 3–13 · white</span><span class="pr">£12</span></span></a></div><footer class="pf"><span>KING CLOTHING · CATALOGUE 01</span><span>07</span></footer></div></section><section class="pg paper" id="page-8" aria-label="Page 8"><div class="pi"><header class="ph"><p class="eb">TRIØ · Shoes and accessories</p><h2>Shoes and<br>accessories</h2><p class="lede">Finish the fit, or sort a present.</p></header><div class="body g5"><a class="tile a" href="https://sans-ctrl.github.io/trio.com/#p=sneakers"><span class="im"><img src="img/sneakers.jpg" alt="Mesh Sneakers" loading="lazy"></span><span class="tx"><b>Mesh Sneakers</b><span class="sub">9 sizes</span><span class="pr">£55</span></span></a><a class="tile b" href="https://sans-ctrl.github.io/trio.com/#p=cap"><span class="im"><img src="img/cap.jpg" alt="Crown Snapback" loading="lazy"></span><span class="tx"><b>Crown Snapback</b><span class="sub">One size · red, grey or white</span><span class="pr">£22</span></span></a><a class="tile c" href="https://sans-ctrl.github.io/trio.com/#p=slippers"><span class="im"><img src="img/slippers.jpg" alt="Indoor Slippers" loading="lazy"></span><span class="tx"><b>Indoor Slippers</b><span class="sub">One size · black</span><span class="pr">£25</span></span></a><a class="tile d" href="https://sans-ctrl.github.io/trio.com/#p=powerbank"><span class="im"><img src="img/powerbank.jpg" alt="Crown Powerbank" loading="lazy"></span><span class="tx"><b>Crown Powerbank</b><span class="sub">Black · magnetic</span><span class="pr">£28</span></span></a><a class="tile e" href="https://sans-ctrl.github.io/trio.com/#p=puzzle"><span class="im"><img src="img/puzzle.jpg" alt="TRIØ Jigsaw Puzzle" loading="lazy"></span><span class="tx"><b>TRIØ Jigsaw Puzzle</b><span class="sub">Comes in a tin</span><span class="pr">£18</span></span></a></div><footer class="pf"><span>KING CLOTHING · CATALOGUE 01</span><span>08</span></footer></div></section><section class="pg dark crowned" id="page-9" aria-label="Page 9"><div class="pi"><header class="ph"><p class="eb">A KING Clothing brand</p><h2><img class="crimg" src="img/cat-crowned.png" alt="CROWNED"></h2><p class="lede">The Signature line: a padded ski tracksuit, a matching visor and crown shoes, in red and in orange.</p><p class="soon">Coming soon</p></header><div class="body gcr"><a class="tile a" href="https://sans-ctrl.github.io/trio.com/#p=ski-tracksuit"><span class="im"><img src="img/tracksuit-set.jpg" alt="Signature Ski Tracksuit" loading="lazy"></span><span class="tx"><b>Signature Tracksuit</b><span class="sub">Jacket + trousers · winter</span><span class="pr">Coming soon</span></span></a><a class="tile b" href="https://sans-ctrl.github.io/trio.com/#p=ski-tracksuit-orange"><span class="im"><img src="img/tracksuit-orange-set.jpg" alt="Orange Signature Tracksuit" loading="lazy"></span><span class="tx"><b>Orange Tracksuit</b><span class="sub">Jacket + trousers · orange</span><span class="pr">Coming soon</span></span></a><a class="tile c sm" href="https://sans-ctrl.github.io/trio.com/#p=crowned-visor"><span class="im"><img src="img/crowned-visor.jpg" alt="Signature Visor" loading="lazy"></span><span class="tx"><b>Signature Visor</b><span class="sub">One size</span><span class="pr">Coming soon</span></span></a><a class="tile d sm" href="https://sans-ctrl.github.io/trio.com/#p=crowned-visor-orange"><span class="im"><img src="img/crowned-visor-orange.jpg" alt="Orange Signature Visor" loading="lazy"></span><span class="tx"><b>Orange Visor</b><span class="sub">One size</span><span class="pr">Coming soon</span></span></a><a class="tile e sm" href="https://sans-ctrl.github.io/trio.com/#p=shoe-court-low"><span class="im"><img src="img/shoe-court-low.jpg" alt="Crown Court Low" loading="lazy"></span><span class="tx"><b>Crown Court Low</b><span class="sub">White and black</span><span class="pr">Coming soon</span></span></a><a class="tile f sm" href="https://sans-ctrl.github.io/trio.com/#p=shoe-court-high"><span class="im"><img src="img/shoe-court-high.jpg" alt="Crown Court High" loading="lazy"></span><span class="tx"><b>Crown Court High</b><span class="sub">Black and red</span><span class="pr">Coming soon</span></span></a><a class="tile g sm" href="https://sans-ctrl.github.io/trio.com/#p=shoe-crown-slide"><span class="im"><img src="img/shoe-crown-slide.jpg" alt="Crown Slide" loading="lazy"></span><span class="tx"><b>Crown Slide</b><span class="sub">Black, white strap</span><span class="pr">Coming soon</span></span></a></div><footer class="pf"><span>KING CLOTHING · CATALOGUE 01</span><span>09</span></footer></div></section><section class="pg dark kaivo" id="page-10" aria-label="Page 10"><div class="pi"><header class="ph"><p class="eb">A KING Clothing brand</p><h2><span class="kv">KAIVO</span></h2><p class="lede">Perfume and body care in two scents: Noir and Blanc.</p><p class="soon">Coming soon</p></header><div class="body gkv"><a class="tile a" href="https://sans-ctrl.github.io/trio.com/#p=kaivo-noir"><span class="im"><img src="img/kaivo-noir.jpg" alt="KAIVO Noir" loading="lazy"></span><span class="tx"><b>KAIVO Noir</b><span class="sub">Eau de parfum · 50 ml</span><span class="pr">Coming soon</span></span></a><a class="tile b" href="https://sans-ctrl.github.io/trio.com/#p=kaivo-blanc"><span class="im"><img src="img/kaivo-blanc.jpg" alt="KAIVO Blanc" loading="lazy"></span><span class="tx"><b>KAIVO Blanc</b><span class="sub">Eau de parfum · 50 ml</span><span class="pr">Coming soon</span></span></a><a class="tile s sm" href="https://sans-ctrl.github.io/trio.com/#p=kaivo-deo"><span class="im"><img src="img/kaivo-deo-noir.jpg" alt="KAIVO Deodorant" loading="lazy"></span><span class="tx"><b>Deodorant</b><span class="sub">150 ml</span><span class="pr">Coming soon</span></span></a><a class="tile s sm" href="https://sans-ctrl.github.io/trio.com/#p=kaivo-gel"><span class="im"><img src="img/kaivo-gel-noir.jpg" alt="KAIVO Shower Gel" loading="lazy"></span><span class="tx"><b>Shower Gel</b><span class="sub">250 ml</span><span class="pr">Coming soon</span></span></a><a class="tile s sm" href="https://sans-ctrl.github.io/trio.com/#p=kaivo-lotion"><span class="im"><img src="img/kaivo-lotion-noir.jpg" alt="KAIVO Body Lotion" loading="lazy"></span><span class="tx"><b>Body Lotion</b><span class="sub">200 ml</span><span class="pr">Coming soon</span></span></a><a class="tile s sm" href="https://sans-ctrl.github.io/trio.com/#p=kaivo-cream"><span class="im"><img src="img/kaivo-cream-noir.jpg" alt="KAIVO Hand Cream" loading="lazy"></span><span class="tx"><b>Hand Cream</b><span class="sub">75 ml</span><span class="pr">Coming soon</span></span></a><a class="tile s sm" href="https://sans-ctrl.github.io/trio.com/#p=kaivo-balm"><span class="im"><img src="img/kaivo-balm-noir.jpg" alt="KAIVO Lip Balm" loading="lazy"></span><span class="tx"><b>Lip Balm</b><span class="sub">Black or white</span><span class="pr">Coming soon</span></span></a></div><footer class="pf"><span>KING CLOTHING · CATALOGUE 01</span><span>10</span></footer></div></section><section class="pg dark back" id="page-11" aria-label="Page 11"><div class="pi">
+<div class="bk"><img class="bcrown" src="img/crown-t.png" alt=""><h2>SCAN TO SHOP</h2>
+<a class="qr" href="https://sans-ctrl.github.io/trio.com/"><img src="img/qr.png" alt="QR code for the KING Clothing shop"></a>
+<p class="url">sans-ctrl.github.io/trio.com</p>
+<ol class="steps"><li><b>1</b><span>Scan the code or visit the site</span></li><li><b>2</b><span>Pick your design, style and size</span></li><li><b>3</b><span>We print it in Leeds and post it to you</span></li></ol>
+<p class="eb">Made by</p><p class="crew">JOEL · MATTHEW · ISAAC · FRASER</p>
+<p class="fine">Prices in GBP. UK delivery £3.99. Coming-soon items and their prices may change. © 2026 KING Clothing · Leeds</p></div><footer class="pf"><span>KING CLOTHING · CATALOGUE 01</span><span>11</span></footer></div></section>
+</main>
+</body>
+</html>

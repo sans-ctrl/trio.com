@@ -254,15 +254,28 @@ footer a{text-decoration:none;margin-right:16px}
 @media(max-width:760px){.kgrid{grid-template-columns:minmax(0,1fr)}.brands{grid-template-columns:minmax(0,1fr)}.aboutcrown{max-width:180px!important}.modal.on{grid-template-columns:minmax(0,1fr)}.kingtxt,.about .wrap{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.who{gap:8px}.whocard{aspect-ratio:4/5}.whocard img{left:10%;right:10%;top:5%;width:80%;height:50%}.whocard b{left:10px;bottom:28px;font-size:19px}.whocard span{left:10px;bottom:9px;font-size:11px}.crow{flex-direction:column;gap:0}.pol{padding:6px 6px 2px}.look{gap:8px}.ticker span{font-size:17px}.links{order:3;width:100%;margin-left:0;gap:14px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.cbody{padding:10px 12px 12px}.cname{font-size:15px}.facts{grid-template-columns:minmax(0,1fr)}.info h3{font-size:28px}}
 @media(max-width:600px){.photos{right:6px;bottom:6px;font-size:11px;padding:3px 8px}}
-@media(max-width:600px){.links{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;gap:12px}.links::-webkit-scrollbar{display:none}.links a{white-space:nowrap;font-size:15px}.brandcard.trio img{padding:3% 16% 36%}}
+@media(max-width:600px){.links{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;gap:12px}.links::-webkit-scrollbar{display:none}.links a{white-space:nowrap;font-size:15px;flex:none}.brandcard.trio img{padding:3% 16% 36%}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.drawer{transition:none}.ticker div{animation:none}.pol,.tile img{transition:none}}
+.drop{background:radial-gradient(90% 70% at 78% 45%,#2b0608 0%,#070707 62%);border-bottom:1px solid var(--line)}
+.dropin{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(24px,5vw,72px);align-items:center}
+.dropcopy .disp{font-size:clamp(60px,10vw,132px);color:var(--red);line-height:.95}
+.dropcopy>p{color:var(--muted);font-size:17px;max-width:46ch;margin:14px 0 0}
+.cd{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:24px 0 26px;max-width:540px}
+.cd div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 6px 12px;text-align:center}
+.cd b{display:block;font-family:Anton,Impact,sans-serif;font-weight:400;font-size:clamp(36px,5.4vw,60px);line-height:1;font-variant-numeric:tabular-nums}
+.cd span{display:block;margin-top:6px;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.cdout{font-family:Anton,Impact,sans-serif;font-size:clamp(40px,6vw,72px);margin:22px 0;color:#fff}
+.dropcopy .btns{justify-content:flex-start}
+.vidbox{justify-self:center;width:min(100%,380px);aspect-ratio:9/16;border-radius:28px;overflow:hidden;border:1px solid var(--line);background:#000;box-shadow:0 30px 90px rgba(224,38,47,.28)}
+.vidbox video{width:100%;height:100%;display:block;object-fit:cover}
+@media(max-width:760px){.dropin{grid-template-columns:minmax(0,1fr)}.vidbox{width:min(100%,330px)}.cd{gap:8px}.cd div{border-radius:12px;padding:12px 4px 10px}.cd span{font-size:11px;letter-spacing:.08em}}
 </style>
 </head>
 <body>
 <nav aria-label="Main">
 <div class="navin">
 <a class="brand" href="#top"><img src="img/crown-t.png" alt=""><span class="kv">KING</span></a>
-<div class="links"><a href="#shop" data-jump="Men">Men</a><a href="#shop" data-jump="Women">Women</a><a href="#shop" data-jump="Kids">Kids</a><a href="#crowned">CROWNED</a><a href="#kaivo">KAIVO</a><a href="#king-1">KING 1</a></div>
+<div class="links"><a href="#shop" data-jump="Men">Men</a><a href="#shop" data-jump="Women">Women</a><a href="#shop" data-jump="Kids">Kids</a><a href="#crowned">CROWNED</a><a href="#kaivo">KAIVO</a><a href="#king-1">KING 1</a><a href="catalogue.html">Catalogue</a></div>
 <button class="bagbtn" id="openBag" type="button" aria-label="Open bag">
 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 7h12l1 13H5L6 7z"></path><path d="M9 7a3 3 0 0 1 6 0"></path></svg>
 Bag <b id="bagCount">0</b>
@@ -285,6 +298,19 @@ Bag <b id="bagCount">0</b>
 <div class="ticker" aria-label="KING Clothing. TRIØ for men, women and kids. CROWNED Signature line coming soon. KAIVO perfume and beauty coming soon. Printed in Leeds. UK delivery £3.99. Pay with card, PayPal or Revolut.">
 <div aria-hidden="true"><span>KING Clothing&nbsp;&nbsp;✦&nbsp;&nbsp;TRIØ for men, women and kids&nbsp;&nbsp;✦&nbsp;&nbsp;Heat-pressed designs on tees, joggers and caps&nbsp;&nbsp;✦&nbsp;&nbsp;CROWNED Signature line coming soon&nbsp;&nbsp;✦&nbsp;&nbsp;KAIVO perfume and beauty coming soon&nbsp;&nbsp;✦&nbsp;&nbsp;Printed in Leeds&nbsp;&nbsp;✦&nbsp;&nbsp;UK delivery £3.99&nbsp;&nbsp;✦&nbsp;&nbsp;Pay with card, PayPal or Revolut&nbsp;&nbsp;✦&nbsp;&nbsp;</span><span>KING Clothing&nbsp;&nbsp;✦&nbsp;&nbsp;TRIØ for men, women and kids&nbsp;&nbsp;✦&nbsp;&nbsp;Heat-pressed designs on tees, joggers and caps&nbsp;&nbsp;✦&nbsp;&nbsp;CROWNED Signature line coming soon&nbsp;&nbsp;✦&nbsp;&nbsp;KAIVO perfume and beauty coming soon&nbsp;&nbsp;✦&nbsp;&nbsp;Printed in Leeds&nbsp;&nbsp;✦&nbsp;&nbsp;UK delivery £3.99&nbsp;&nbsp;✦&nbsp;&nbsp;Pay with card, PayPal or Revolut&nbsp;&nbsp;✦&nbsp;&nbsp;</span></div>
 </div>
+<section class="band drop" id="drop" aria-labelledby="dropTitle">
+<div class="wrap dropin">
+<div class="dropcopy">
+<p class="eyebrow">Official release</p>
+<h2 class="disp" id="dropTitle">27 December</h2>
+<p>Samples are still being fixed, and everything officially drops on 27 December. Watch the edit, flick through the catalogue and get your picks ready.</p>
+<div class="cd" id="cd" role="timer" aria-label="Time until the release on 27 December"><div><b id="cdD">--</b><span>Days</span></div><div><b id="cdH">--</b><span>Hours</span></div><div><b id="cdM">--</b><span>Mins</span></div><div><b id="cdS">--</b><span>Secs</span></div></div>
+<p class="cdout" id="cdOut" hidden>Out now</p>
+<div class="btns"><a class="btn red" href="#shop">Shop the drop</a><a class="btn" href="catalogue.html">Open the catalogue</a></div>
+</div>
+<div class="vidbox"><video id="dropVid" src="media/king-edit.mp4" poster="media/king-edit.jpg" controls muted loop playsinline preload="metadata" aria-label="KING Clothing video: the new designs, the Going Up tee, CROWNED, KAIVO and the 27 December release"></video></div>
+</div>
+</section>
 <section class="band shop" id="shop" aria-labelledby="shopTitle">
 <div class="wrap">
 <div class="shophead">
@@ -581,7 +607,7 @@ Bag <b id="bagCount">0</b>
 </section>
 <footer>
 <div class="wrap">
-<div><a href="#shop">Shop</a><a href="#trio">TRIØ</a><a href="#crowned">CROWNED</a><a href="#kaivo">KAIVO</a><a href="#king-1">KING 1</a><a href="#help">Delivery &amp; returns</a><span class="contact-foot"></span></div>
+<div><a href="#shop">Shop</a><a href="#trio">TRIØ</a><a href="#crowned">CROWNED</a><a href="#kaivo">KAIVO</a><a href="#king-1">KING 1</a><a href="catalogue.html">Catalogue</a><a href="#help">Delivery &amp; returns</a><span class="contact-foot"></span></div>
 <div>© 2026 KING Clothing · Leeds · Home of TRIØ, CROWNED and KAIVO</div>
 </div>
 </footer>
@@ -1096,6 +1122,23 @@ renderBag();
 renderLook();
 renderRange();
 renderContact();
+const RELEASE = Date.UTC(2026, 11, 27, 0, 0, 0); // midnight on 27 December, UK time
+const pad = (n) => String(n).padStart(2, '0');
+function tick() {
+  const s = Math.max(0, Math.floor((RELEASE - Date.now()) / 1000));
+  if (s === 0) { $('cd').hidden = true; $('cdOut').hidden = false; return false; }
+  $('cdD').textContent = Math.floor(s / 86400); $('cdH').textContent = pad(Math.floor(s % 86400 / 3600));
+  $('cdM').textContent = pad(Math.floor(s % 3600 / 60)); $('cdS').textContent = pad(s % 60);
+  return true;
+}
+if (tick()) { const cdTimer = setInterval(() => { if (!tick()) clearInterval(cdTimer); }, 1000); }
+const vid = $('dropVid');
+if (vid && 'IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { const pr = vid.play(); if (pr && pr.catch) pr.catch(() => {}); } else vid.pause(); }), { threshold: 0.4 }).observe(vid);
+}
+const deep = () => { const m = location.hash.match(/^#p=([\w-]+)$/); if (m && find(m[1])) { history.replaceState(null, '', location.pathname + location.search); openModal(m[1]); } };
+deep();
+window.addEventListener('hashchange', deep);
 }
 </script>
 </body>
