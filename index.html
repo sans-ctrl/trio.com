@@ -273,6 +273,7 @@ footer a{text-decoration:none;margin-right:16px}
 .fav svg{width:22px;height:22px;display:block}
 .fav[aria-pressed=true]{color:var(--red)}.fav[aria-pressed=true] svg path{fill:currentColor}
 .fav:hover{transform:scale(1.06)}
+.kfav{position:static;width:50px;height:50px;border-color:#cfcfcf}
 .grid .empty{grid-column:1/-1}
 .mfav[aria-pressed=true]{border-color:var(--red);color:#fff}
 @media(max-width:600px){.fav{top:6px;right:6px;width:38px;height:38px}.fav svg{width:19px;height:19px}}
@@ -549,7 +550,8 @@ Bag <b id="bagCount">0</b>
 <h2 class="disp" id="kingTitle">TRIØ KING 1</h2>
 <div class="sports"><span>Basketball</span><span>Football</span><span>Hiking</span></div>
 </div>
-<p>A high-top with an organic cage, a Ø cutout and four crown teeth, each sitting on its own air bubble. One sole for the court, plus clip-on plates with football studs or hiking studs. Royal White shown.</p>
+<div><p>A high-top with an organic cage, a Ø cutout and four crown teeth, each sitting on its own air bubble. One sole for the court, plus clip-on plates with football studs or hiking studs. Royal White shown.</p>
+<div class="btns" style="justify-content:flex-start;margin-top:16px"><button class="btn red" type="button" data-open="king-1">See it in the shop</button><button class="fav kfav" type="button" data-fav="king-1" aria-pressed="false" aria-label="Save TRIØ KING 1"></button></div></div>
 </div>
 </div>
 </section>
@@ -719,6 +721,7 @@ const P = [
   { id: 'cap', brand: 'TRIØ', name: 'Crown Snapback', type: 'Embroidered snapback cap', cat: 'Accessories', price: 22, imgs: ['img/cap.jpg', 'img/cap-grey.jpg', 'img/cap-white.jpg', 'img/cap-back.jpg', 'img/cap-model.jpg'], opts: 'One size · red, grey or white', pick: { label: 'Colour', options: ['Red', 'Grey', 'White'], photos: true, swatches: ['#c4122f', '#9b9b9b', '#ffffff'] }, desc: 'Snapback with a black flat peak and the crown embroidered on a black front patch.' },
   { id: 'sneakers', brand: 'TRIØ', for: ['Men'], name: 'Mesh Sneakers', type: "Men's mesh sneakers", cat: 'Shoes', price: 55, imgs: ['img/sneakers.jpg', 'img/sneakers-side.jpg', 'img/sneakers-top.jpg', 'img/sneakers-heel.jpg'], opts: '9 sizes', pick: { label: 'Size', options: ['UK 5', 'UK 6', 'UK 7', 'UK 8', 'UK 9', 'UK 10', 'UK 11', 'UK 12', 'UK 13'] }, desc: 'Black mesh sneakers with a silver graffiti print.' },
   { id: 'slippers', brand: 'TRIØ', for: ['Men'], name: 'Indoor Slippers', type: "Men's indoor slippers", cat: 'Shoes', price: 25, imgs: ['img/slippers.jpg'], opts: 'One size · black', desc: 'Black slip-on indoor slippers with a white lining.' },
+  { id: 'king-1', brand: 'TRIØ', for: ['Men', 'Women'], name: 'TRIØ KING 1', type: 'Signature high-top hybrid', cat: 'Shoes', soon: true, price: 0, imgs: ['img/king1.jpg', 'img/king1-notes.jpg', 'img/king1-football.jpg', 'img/king1-hiking.jpg'], opts: 'Royal White · court, football and hiking soles', desc: "The TRIØ signature shoe, still in development. A high-top with an organic cage, a Ø cutout and four crown teeth, each sitting on its own air bubble. One sole for the court, plus clip-on plates with football studs or hiking studs. Royal White shown. Price coming soon." },
   { id: 'shoe-court-low', brand: 'CROWNED', for: ['Men', 'Women'], name: 'Crown Court Low', type: 'Factory-made low-top court shoe', cat: 'Shoes', soon: true, price: 0, imgs: ['img/shoe-court-low.jpg'], opts: 'White and black', desc: 'White low-top court shoe with a black heel panel, a red TRIØ heel tab and the red crown on the side. Part of the CROWNED Signature line, to be made in a shoe factory. Price coming soon.' },
   { id: 'shoe-court-high', brand: 'CROWNED', for: ['Men', 'Women'], name: 'Crown Court High', type: 'Factory-made high-top', cat: 'Shoes', soon: true, price: 0, imgs: ['img/shoe-court-high.jpg'], opts: 'Black and red', desc: 'Black high-top with a padded collar, a red KING CLOTHING ankle strap and the red crown. Part of the CROWNED Signature line, to be made in a shoe factory. Price coming soon.' },
   { id: 'shoe-crown-slide', brand: 'CROWNED', for: ['Men', 'Women'], name: 'Crown Slide', type: 'Factory-made slides', cat: 'Shoes', soon: true, price: 0, imgs: ['img/shoe-crown-slide.jpg'], opts: 'Black with a white strap', desc: 'Black slides with a soft footbed and a white strap printed with the crown and TRIØ. Part of the CROWNED Signature line, to be made in a shoe factory. Price coming soon.' },
@@ -1150,6 +1153,7 @@ renderLook();
 renderRange();
 renderContact();
 $('mFav').addEventListener('click', () => { if (cur) toggleFav(cur.id); });
+document.querySelectorAll('.kfav').forEach((b) => { b.innerHTML = HEART; b.setAttribute('aria-pressed', String(isSaved(b.dataset.fav))); });
 const RELEASE = Date.UTC(2026, 11, 27, 0, 0, 0); // midnight on 27 December, UK time
 const pad = (n) => String(n).padStart(2, '0');
 function tick() {
